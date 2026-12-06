@@ -256,7 +256,7 @@ class PlayerViewModel(app: Application) : AndroidViewModel(app) {
         e.apply()
     }
 
-    fun setEqOn(v: Boolean) { eqOn = v; save { putBoolean("eq_on", v) } }
+    fun updateEqOn(v: Boolean) { eqOn = v; save { putBoolean("eq_on", v) } }
     fun setEqBand(i: Int, v: Int) {
         eqVals = eqVals.toMutableList().also { it[i] = v }
         eqPreset = "Custom"
@@ -266,13 +266,13 @@ class PlayerViewModel(app: Application) : AndroidViewModel(app) {
         eqVals = vals; eqPreset = name; eqOn = true
         save { putString("eq_vals", vals.joinToString(",")); putString("eq_preset", name); putBoolean("eq_on", true) }
     }
-    fun setBass(v: Int) { bass = v; save { putInt("bass", v) } }
-    fun setSurround(v: Int) { surround = v; save { putInt("surround", v) } }
-    fun setSkipSilence(v: Boolean) { skipSilence = v; save { putBoolean("skip_silence", v) } }
-    fun setPauseUnplug(v: Boolean) { pauseUnplug = v; save { putBoolean("pause_unplug", v) } }
-    fun setSpeed(v: Float) { speed = v; save { putFloat("speed", v) }; controller?.setPlaybackSpeed(v) }
-    fun setFade(v: Int) { fade = v; save { putInt("fade", v) } }
-    fun setQueueSingle(v: Boolean) { queueSingle = v; save { putBoolean("queue_single", v) } }
+    fun updateBass(v: Int) { bass = v; save { putInt("bass", v) } }
+    fun updateSurround(v: Int) { surround = v; save { putInt("surround", v) } }
+    fun updateSkipSilence(v: Boolean) { skipSilence = v; save { putBoolean("skip_silence", v) } }
+    fun updatePauseUnplug(v: Boolean) { pauseUnplug = v; save { putBoolean("pause_unplug", v) } }
+    fun updateSpeed(v: Float) { speed = v; save { putFloat("speed", v) }; controller?.setPlaybackSpeed(v) }
+    fun updateFade(v: Int) { fade = v; save { putInt("fade", v) } }
+    fun updateQueueSingle(v: Boolean) { queueSingle = v; save { putBoolean("queue_single", v) } }
     fun toggleTab(key: String) {
         hiddenTabs = if (key in hiddenTabs) hiddenTabs - key else hiddenTabs + key
         save { putStringSet("hidden_tabs", hiddenTabs) }

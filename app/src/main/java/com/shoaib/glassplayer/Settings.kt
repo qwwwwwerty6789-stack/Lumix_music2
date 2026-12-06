@@ -191,12 +191,12 @@ fun SettingsScreen(vm: PlayerViewModel, onBack: () -> Unit, onOpen: (String) -> 
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
             Section("Sound") {
                 RowItem("Equalizer", if (vm.eqOn) tr("On") else tr("Off"), onClick = { onOpen("eq") })
-                SwitchItem("Skip silence", null, vm.skipSilence) { vm.setSkipSilence(it) }
+                SwitchItem("Skip silence", null, vm.skipSilence) { vm.updateSkipSilence(it) }
             }
             Section("Headphones") {
-                SliderItem("Bass boost", "${vm.bass}%", vm.bass.toFloat(), 0f..100f) { vm.setBass(it.roundToInt()) }
-                SliderItem("Surround", "${vm.surround}%", vm.surround.toFloat(), 0f..100f) { vm.setSurround(it.roundToInt()) }
-                SwitchItem("Pause when headphones unplug", null, vm.pauseUnplug) { vm.setPauseUnplug(it) }
+                SliderItem("Bass boost", "${vm.bass}%", vm.bass.toFloat(), 0f..100f) { vm.updateBass(it.roundToInt()) }
+                SliderItem("Surround", "${vm.surround}%", vm.surround.toFloat(), 0f..100f) { vm.updateSurround(it.roundToInt()) }
+                SwitchItem("Pause when headphones unplug", null, vm.pauseUnplug) { vm.updatePauseUnplug(it) }
             }
             Section("Playback") {
                 RowItem(
@@ -204,15 +204,15 @@ fun SettingsScreen(vm: PlayerViewModel, onBack: () -> Unit, onOpen: (String) -> 
                     if (vm.sleepMinutes == 0) tr("Off") else "${vm.sleepMinutes} " + tr("min"),
                     onClick = { vm.cycleSleep() }
                 )
-                SliderItem("Playback speed", "%.2fx".format(vm.speed), vm.speed, 0.5f..2f) { vm.setSpeed((it * 20).roundToInt() / 20f) }
+                SliderItem("Playback speed", "%.2fx".format(vm.speed), vm.speed, 0.5f..2f) { vm.updateSpeed((it * 20).roundToInt() / 20f) }
                 SliderItem(
                     "Fade between songs",
                     if (vm.fade == 0) tr("Off") else "${vm.fade} " + tr("sec"),
                     vm.fade.toFloat(), 0f..10f
-                ) { vm.setFade(it.roundToInt()) }
+                ) { vm.updateFade(it.roundToInt()) }
             }
             Section("Playlist") {
-                SwitchItem("Play only the tapped song", tr("When off, the whole list keeps playing"), vm.queueSingle) { vm.setQueueSingle(it) }
+                SwitchItem("Play only the tapped song", tr("When off, the whole list keeps playing"), vm.queueSingle) { vm.updateQueueSingle(it) }
             }
             Section("Manage tabs") {
                 listOf("playlists" to "Playlists", "artists" to "Artists", "albums" to "Albums").forEach { (key, label) ->
@@ -244,7 +244,7 @@ fun EqualizerScreen(vm: PlayerViewModel, onBack: () -> Unit) {
         ScreenHeader("Equalizer", onBack)
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top = 8.dp, bottom = 24.dp)) {
             Column(Modifier.padding(horizontal = 16.dp).fillMaxWidth().glass(RoundedCornerShape(26.dp), 0.10f)) {
-                SwitchItem("Equalizer", null, vm.eqOn) { vm.setEqOn(it) }
+                SwitchItem("Equalizer", null, vm.eqOn) { vm.updateEqOn(it) }
             }
             Row(
                 Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 16.dp),

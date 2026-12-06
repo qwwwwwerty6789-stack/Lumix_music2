@@ -103,10 +103,10 @@ object AudioFx {
 
     private fun change() { save(); apply() }
 
-    fun setEnabled(v: Boolean) { enabled = v; change() }
+    fun updateEnabled(v: Boolean) { enabled = v; change() }
     fun setBand(i: Int, db: Int) { bands = bands.toMutableList().also { it[i] = db }; preset = "Custom"; enabled = true; change() }
-    fun setBass(v: Int) { bass = v; preset = "Custom"; enabled = true; change() }
-    fun setVirt(v: Int) { virt = v; preset = "Custom"; enabled = true; change() }
+    fun updateBass(v: Int) { bass = v; preset = "Custom"; enabled = true; change() }
+    fun updateVirt(v: Int) { virt = v; preset = "Custom"; enabled = true; change() }
 
     fun usePreset(name: String) {
         val b = PRESETS[name] ?: return
